@@ -1,0 +1,30 @@
+# XcodeGen 설정 — GitHub Actions(macOS)에서 xcodegen generate 로 Xcode 프로젝트를 만듦 (Mac 필요 없음)
+name: BBoard
+options:
+  bundleIdPrefix: kr.co.birdhand
+  deploymentTarget:
+    iOS: "16.4"
+targets:
+  BBoard:
+    type: application
+    platform: iOS
+    sources:
+      - path: BBoard
+      - path: www
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: kr.co.birdhand.bboard.offline
+        PRODUCT_NAME: BBoard
+        INFOPLIST_FILE: BBoard/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "2"
+        MARKETING_VERSION: "1.0.1"
+        CURRENT_PROJECT_VERSION: "2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+    scheme: {}

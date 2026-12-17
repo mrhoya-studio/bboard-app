@@ -1,0 +1,17 @@
+{
+  "name": "B-Board",
+  "short_name": "B-Board",
+  "description": "버드핸드 B-Board — 인터넷 없이 쓰는 개인용 보드 (인트라넷 B-Board 와 .bboard 파일로 주고받기)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1B1B1B",
+  "theme_color": "#E0161B",
+  "lang": "ko",
+  "icons": [
+    {"src": "icons/bboard-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/bboard-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/bboard-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,34 @@
+# 아이패드 앱(.ipa) 만들기 — GitHub 의 Mac 에서 빌드 (서명 없음 → Windows 의 Sideloadly 가 Apple ID 로 서명해 설치)
+# Actions 탭 › "iPad 앱 (.ipa)" › Run workflow → 끝나면 아래 Artifacts 의 BBoard_iPad_ipa 받기
+name: iPad 앱 (.ipa)
+on:
+  workflow_dispatch: {}
+  push:
+    tags: ['v*']
+jobs:
+  build:
+    runs-on: macos-latest   # macos-14 이미지는 GitHub 에서 종료됨
+    steps:
+      - uses: actions/checkout@v4
+      - name: XcodeGen 설치
+        run: brew install xcodegen
+      - name: 웹 앱 넣기
+        run: rm -rf ios/www && cp -R web ios/www && rm -f ios/www/sw.js
+      - name: Xcode 프로젝트 만들기
+        run: cd ios && xcodegen generate
+      - name: 빌드 (서명 없이)
+        run: |
+          cd ios
+          xcodebuild -project BBoard.xcodeproj -target BBoard -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: .ipa 묶기
+        run: |
+          cd ios
+          rm -rf Payload && mkdir Payload && cp -R build/Release-iphoneos/BBoard.app Payload/
+          zip -qry BBoard_iPad.ipa Payload
+          ls -la BBoard_iPad.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BBoard_iPad_ipa
+          path: ios/BBoard_iPad.ipa
+          retention-days: 30

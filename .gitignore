@@ -1,0 +1,12 @@
+windows/app/web/
+windows/dist/
+windows/res/*.res
+windows/res/*.syso
+windows/app/*.syso
+windows/setup/*.syso
+windows/setup/BBoard.exe
+windows/setup/bboard.ico
+ios/www/
+ios/build/
+ios/*.xcodeproj
+dist_ipad/

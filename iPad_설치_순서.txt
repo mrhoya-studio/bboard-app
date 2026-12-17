@@ -1,0 +1,18 @@
+B-Board 아이패드 앱 v1.0.1 — 설치 파일(.ipa) 만들기 · 설치
+
+■ 1. 설치 파일 만들기 (Windows PC, 10분 안팎)
+  1) 이 폴더(2_iPad)를 원하는 곳에 둔 채 Make_iPad_App.bat 두 번 누르기
+  2) 처음 한 번: 브라우저가 열리면 화면에 나온 8자리 코드를 넣고 GitHub(mrhoya-studio) 로그인
+  3) 자동으로: 공개 저장소 bboard-app 만들기 → 올리기 → GitHub 의 Mac 에서 빌드
+  4) 끝나면 dist_ipad 폴더가 열림: BBoard_iPad.ipa + 웹앱_주소.txt
+     · 실패하면 dist_ipad\ios_build_error.txt 를 Claude 에게 보내 주세요
+
+■ 2. 아이패드에 설치 (Sideloadly)
+  1) PC 에 iTunes(또는 Apple Devices) 와 Sideloadly(https://sideloadly.io) 설치
+  2) 아이패드를 USB 로 연결 → Sideloadly 에 BBoard_iPad.ipa 끌어 놓기 → Apple ID 입력 → Start
+  3) 아이패드: 설정 › 일반 › VPN 및 기기 관리 › (Apple ID) 신뢰
+     iPadOS 16 이상: 설정 › 개인정보 보호 및 보안 › 개발자 모드 켜기 (재시동)
+  · 무료 Apple ID 는 7일마다 2) 를 다시 (앱 안의 보드는 그대로 남음)
+
+■ 3. 설치 없이 쓰기 (오프라인 웹 앱)
+  웹앱_주소.txt 의 주소를 아이패드 Safari 로 열기 → 공유 › 홈 화면에 추가 → 한 번 실행하면 그 뒤로 인터넷 없이 동작

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="bb-token" content="">
+<title>B-Board</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="B-Board">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#E0161B">
+<link rel="apple-touch-icon" href="icons/bboard-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/bboard-167.png">
+<link rel="icon" type="image/png" href="icons/bboard-favicon.png">
+<link rel="stylesheet" href="mind/md.css">
+<link rel="stylesheet" href="mind/md_tpl.css">
+<link rel="stylesheet" href="bb.css">
+</head>
+<body class="md-page">
+<!-- 첫 화면: 이 기기에 저장된 보드 -->
+<div id="bbHome" class="bbhome" hidden>
+  <header class="bbh">
+    <div class="bblogo"><svg viewBox="0 0 24 24" width="30" height="30"><rect x="2" y="2" width="20" height="20" rx="6" fill="#E0161B"/><path d="M8.5 6.5h4.2a2.6 2.6 0 0 1 0 5.2H8.5zM8.5 11.7h5a2.9 2.9 0 0 1 0 5.8h-5z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg><b>B-Board</b><small id="bbVer"></small></div>
+    <input id="bbQ" type="search" placeholder="보드 찾기" autocomplete="off">
+    <button class="bbbtn" data-bb="open" title="파일 열기 (Ctrl+O) — 인트라넷에서 저장한 .bboard 도 열립니다">📂 파일 열기</button>
+    <button class="bbbtn pri" data-bb="new">＋ 새 보드</button>
+  </header>
+  <section class="bbsec"><h2>새 보드 <small>템플릿을 누르면 바로 열립니다</small></h2><div id="bbTpl" class="bbtpl"></div></section>
+  <section class="bbsec"><h2>내 보드 <small>이 기기에 저장됨 — 다른 PC · 인트라넷으로 옮길 때는 ⋯ › 파일로 저장 (.bboard)</small></h2><div id="bbList" class="bblist"></div></section>
+  <div id="bbPop" class="bbpop" hidden></div>
+  <div id="bbToast" class="md-toast"></div>
+</div>
+
+<!-- 보드 (인트라넷 B-Board 와 같은 화면 · 협업 기능은 숨김) -->
+<div id="mdApp" class="md" hidden>
+  <div class="md-bar md-tl">
+    <button class="md-logo" data-act="bbHome" title="내 보드 목록"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="2" width="20" height="20" rx="6" fill="#E0161B"/><path d="M8.5 6.5h4.2a2.6 2.6 0 0 1 0 5.2H8.5zM8.5 11.7h5a2.9 2.9 0 0 1 0 5.8h-5z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg><b class="bb-name">B-Board</b></button>
+    <span class="md-sep"></span>
+    <input id="mdTitle" class="md-title" maxlength="80" spellcheck="false" aria-label="보드 이름" value="">
+    <button class="md-ib" data-act="menu" title="보드 메뉴 (파일 · 바탕 · 그리드)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button id="bbFile" class="bbfile" data-act="bbSave"></button>
+    <span id="mdSync" class="md-sync" title="이 기기에 저장 상태"></span>
+  </div>
+  <div class="md-bar md-tr">
+    <div id="mdPeers" class="md-peers"></div>
+    <button class="md-ib" data-act="tplOpen" title="템플릿 넣기"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><path d="M17.25 13.5v7.5M13.5 17.25H21"/></svg></button>
+    <button class="md-ib" data-act="bbSave" title="파일로 저장 (Ctrl+S)"><svg class="ic" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg></button>
+    <span id="mdComN" hidden></span>
+  </div>
+  <div id="mdTimer" class="md-timer" hidden></div>
+  <div class="md-left">
+    <div id="mdTools" class="md-bar md-tools" role="toolbar" aria-label="도구"></div>
+    <div class="md-bar md-undo"><button class="md-tool" data-act="undo" title="되돌리기 (Ctrl+Z)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="md-tool" data-act="redo" title="다시 하기 (Ctrl+Shift+Z)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></div>
+  </div>
+  <div id="mdSub" class="md-sub" hidden></div>
+  <div id="mdStage" class="md-stage" tabindex="0">
+    <div id="mdWorld" class="md-world">
+      <svg id="mdUnder" class="md-svg"></svg>
+      <div id="mdItems"></div>
+      <svg id="mdOver" class="md-svg"></svg>
+    </div>
+    <div id="mdOv" class="md-ov"></div>
+  </div>
+  <div id="mdCtx" class="md-ctx" hidden></div>
+  <div class="md-bar md-br">
+    <button class="md-ib" data-act="zoomOut" title="축소 (−)">−</button>
+    <button id="mdZoom" class="md-zoom" data-act="zoomFit" title="모두 보기">100%</button>
+    <button class="md-ib" data-act="zoomIn" title="확대 (+)">+</button>
+    <button class="md-ib" data-act="search" title="찾기 (Ctrl+F)"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+    <button class="md-ib" data-act="help" title="단축키 · 사용법">?</button>
+  </div>
+  <aside id="mdPanel" class="md-panel" hidden></aside>
+  <div id="mdPop" class="md-pop" hidden></div>
+  <div id="mdModal" class="md-modal" hidden></div>
+  <div id="mdToast" class="md-toast"></div>
+  <input type="file" id="mdFile" accept="image/*,video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v,.pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.csv,.txt,.hwp,.hwpx,.key,.zip,.7z,.rar,.psd,.ai,.fbx,.obj,.ma,.mb,.blend" multiple hidden>
+  <input type="file" id="mdJson" accept=".json,application/json" hidden>
+  <input type="file" id="mdBB" accept=".bboard,.json,application/zip" hidden>
+</div>
+<script src="bb_zip.js"></script>
+<script src="bb_local.js"></script>
+<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(function () {});</script>
+</body>
+</html>
